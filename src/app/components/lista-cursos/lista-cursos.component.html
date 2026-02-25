@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>Cursos registrados</h2>
+
+  <div *ngIf="obtenerCursos().length === 0">
+    No hay cursos registrados.
+  </div>
+
+  <div *ngFor="let curso of obtenerCursos()" class="curso-card">
+    <h3>{{ curso.nombre }}</h3>
+    <p>Duración: {{ curso.duracion }} horas</p>
+
+    <span 
+      class="estado"
+      [ngClass]="{
+        'activo': curso.estado === 'Activo',
+        'inactivo': curso.estado === 'Inactivo'
+      }">
+      {{ curso.estado }}
+    </span>
+
+    <div style="margin-top:10px;">
+      <button 
+        class="btn-warning"
+        (click)="cambiarEstado(curso.id)">
+        {{ curso.estado === 'Activo' ? 'Desactivar' : 'Activar' }}
+      </button>
+
+      <button 
+        class="btn-danger"
+        (click)="eliminarCurso(curso.id)">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>
